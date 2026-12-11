@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../components/BaseLayout.astro";
+import SimpleHeader from "../components/SimpleHeader.astro";
+import ActionBand from "../components/ActionBand.astro";
+const schema = [{ "@context": "https://schema.org", "@type": "LiquorStore", name: "Harrison Liquor & Wine Market", url: "https://harrisonliquorwinemarket.vercel.app/", telephone: "+1-313-389-3759", address: { "@type": "PostalAddress", streetAddress: "735 Harrison Blvd", addressLocality: "Lincoln Park", addressRegion: "MI", postalCode: "48146", addressCountry: "US" }, aggregateRating: { "@type": "AggregateRating", ratingValue: "4.4", reviewCount: "204" }, sameAs: ["https://www.instagram.com/harrisonliquorstore"] }];
+const categories = [
+  { name: "Beer", text: "Cold tall cans and singles with everyday prices: Labatt Blue 24oz $2.75, Bud Light 25oz $2.75, Rolling Rock and Busch 25oz $2.22. 21+.", href: "/featured-offers.html#ep-beer", cta: "Beer prices" },
+  { name: "Wine", text: "Wine for dinner, gifts and gatherings, plus champagne for celebrations. Ask what is chilled and ready today.", href: "/liquor-wine.html", cta: "Liquor & wine" },
+  { name: "Spirits", text: "Everyday bottles, tequila, vodka, whiskey, rum, gin and cordials. Ask today for current shelf selection. 21+.", href: "/liquor.html", cta: "Spirits page" },
+  { name: "Allocated Bourbon", text: "Request Blanton's, Eagle Rare 10, Weller Special Reserve, Weller Antique 107 or E.H. Taylor. Honest availability, no promises. 21+.", href: "/premium-rare.html", cta: "Bourbon requests" },
+  { name: "Kegs", text: "Kegs are made to order only. Call ahead with your beer and pickup date; deposit and lead time confirmed when ordering. 21+.", href: "/kegs.html", cta: "Order a keg" },
+  { name: "Energy Drinks", text: "Monster 16oz $3.79, Monster 24oz $4.99, Red Bull 12oz $3.99 and 8.4oz $3.09, cold and ready.", href: "/featured-offers.html#ep-energy", cta: "Energy prices" },
+  { name: "Snacks & Grocery", text: "Better Made chips from $1.99, snacks, soda, mixers, ice and everyday grocery basics.", href: "/grocery-convenience.html", cta: "Grocery & convenience" },
+  { name: "Lotto", text: "Michigan Lottery tickets at the counter. Ask in store for today's games and draw times. 18+ for lottery.", href: "/visit.html", cta: "Visit the store" },
+  { name: "Vape", text: "Breeze $14.83 and Breeze Prime $20.13 at regular counter prices. Vape products are 21+ only with valid ID.", href: "/tobacco-vape.html", cta: "Tobacco & vape" },
+  { name: "Minis", text: "Mini bottles featured by the register. Ask what is in stock today. 21+ only.", href: "/liquor.html#minis", cta: "Mini bottles" },
+  { name: "Party Orders", text: "Cases, wine, mixers, soda, ice and chips. Call ahead for cases; U-Haul Truck Share 24/7 outside, self-service.", href: "/party-orders.html", cta: "Plan a party order" },
+  { name: "Everyday Prices", text: "Single prices checked December 10, 2026 on tall cans, energy drinks, chips, Breeze and counter favorites.", href: "/featured-offers.html", cta: "See everyday prices" }
+];
+---
+<BaseLayout title="Product Map | Harrison Liquor & Wine Market, Lincoln Park, MI" description="Find beer, wine, spirits, allocated bourbon, kegs, energy drinks, snacks, lotto, vape and minis at Harrison Liquor & Wine Market, 735 Harrison Blvd, Lincoln Park, MI." canonical="https://harrisonliquorwinemarket.vercel.app/product-map.html" schema={schema}>
+  <SimpleHeader />
+  <main class="pg-main">
+    <section class="pg-hero">
+      <p class="pg-kicker">Harrison Liquor &amp; Wine Market &middot; Lincoln Park, MI</p>
+      <h1>Product Map: What We Carry</h1>
+      <p class="pg-lead">One neighborhood stop at 735 Harrison Blvd for beer, wine, spirits, snacks, lotto and party supplies &mdash; serving Lincoln Park for 20+ years. Open Sun&ndash;Thu 10 AM&ndash;10 PM and Fri&ndash;Sat 10 AM&ndash;11 PM.</p>
+      <div class="pg-actions"><a class="button primary" href="tel:+13133893759">Call (313) 389-3759</a><a class="button secondary" href="/featured-offers.html">Everyday Prices</a></div>
+      <img class="pg-photo" src="/assets/photos/brand-storefront.jpg" alt="Harrison Liquor &amp; Wine Market storefront at 735 Harrison Blvd in Lincoln Park, Michigan" loading="lazy" />
+    </section>
+    <section class="pg-section"><h2>Browse by Category</h2><div class="pg-grid">
+      {categories.map((c) => (<article class="pg-card"><h3>{c.name}</h3><p>{c.text}</p><p><a href={c.href}>{c.cta} &rarr;</a></p></article>))}
+    </div></section>
+    <section class="pg-section"><h2>Not Sure What You Need?</h2><p>Call <a href="tel:+13133893759">(313) 389-3759</a> and tell us the occasion &mdash; a gift bottle, a <a href="/party-orders.html">party order</a>, a <a href="/kegs.html">keg made to order</a> or an <a href="/premium-rare.html">allocated bourbon request</a>. For Christmas and New Year, stock up early: Michigan alcohol sales stop at 11:59 PM on December 24 until noon on December 25. Call for holiday hours. Alcohol and vape products are 21+ only; please bring valid ID and drink responsibly.</p></section>
+  </main>
+  <ActionBand title="Visit Us on Harrison Blvd" copy="735 Harrison Blvd, Lincoln Park, MI 48146. Open Sun-Thu 10 AM-10 PM and Fri-Sat 10 AM-11 PM. Call (313) 389-3759." />
+  <footer class="footer"><div><strong>Harrison Liquor &amp; Wine Market</strong><span>735 Harrison Blvd, Lincoln Park, MI 48146</span></div><nav aria-label="Footer"><a href="/">Home</a><a href="/product-map.html">Products</a><a href="/featured-offers.html">Everyday Prices</a><a href="/premium-rare.html">Allocated Bourbon</a><a href="/kegs.html">Kegs</a><a href="/party-orders.html">Party Orders</a><a href="/liquor.html">Liquor</a><a href="/visit.html">Visit</a><a href="https://www.instagram.com/harrisonliquorstore">Instagram @harrisonliquorstore</a></nav></footer>
+  <style>.pg-main{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:48px 0 8px}.pg-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700;opacity:.75}.pg-hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:10px 0 16px}.pg-lead{font-size:1.15rem;max-width:46rem}.pg-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.pg-photo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;margin-top:12px}.pg-section{padding:32px 0 8px}.pg-section h2{font-size:clamp(1.5rem,3vw,2.2rem)}.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pg-card{border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:18px}.pg-card h3{margin-top:0}</style>
+</BaseLayout>
